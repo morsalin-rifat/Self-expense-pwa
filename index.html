@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>দৈনিক খরচ ট্র্যাকার</title>
+
+    <!-- CSS ফাইলগুলো লোড করুন -->
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/auth.css">
+    <link rel="stylesheet" href="styles/dashboard.css"> <!-- Dashboard CSS যোগ করা হয়েছে -->
+    <link rel="stylesheet" href="styles/sidebar.css">   <!-- Sidebar CSS যোগ করা হয়েছে -->
+
+    <!-- React SDKs (Babel এর আগে) -->
+    <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+    
+    <!-- Babel SDK (JSX এবং ES6+ সিনট্যাক্স ট্রান্সপাইল করার জন্য) -->
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <!-- Firebase SDKs (Compat versions) -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- আপনার Firebase কনফিগারেশন এবং ইনিশিয়ালাইজেশন -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCLxjV6QYFldtIH1HAXiz-cxa22veVp-kU",
+            authDomain: "expensetrackerpwa-6b23f.firebaseapp.com",
+            projectId: "expensetrackerpwa-6b23f",
+            storageBucket: "expensetrackerpwa-6b23f.firebasestorage.app",
+            messagingSenderId: "542779197190",
+            appId: "1:542779197190:web:3abb3eacef3af93c7ac087",
+            measurementId: "G-4TSKLVWSXS"
+        };
+
+        const app = firebase.initializeApp(firebaseConfig);
+        window.auth = firebase.auth();
+        window.db = firebase.firestore();
+    </script>
+
+    <!-- আমাদের কাস্টম JavaScript ফাইলগুলো (নির্ভরতা অনুযায়ী সঠিক ক্রম) -->
+    <!-- ১. Translation ডেটা আগে লোড হবে -->
+    <script type="text/babel" src="scripts/translations.js"></script>
+    
+    <!-- ২. AuthForm লোড হবে -->
+    <script type="text/babel" src="components/AuthForm.js"></script>
+    
+    <!-- ৩. Sidebar, Dashboard, AddExpenseForm (যাদেরকে App ব্যবহার করে) লোড হবে -->
+    <script type="text/babel" src="components/Sidebar.js"></script>
+    <script type="text/babel" src="components/Dashboard.js"></script>
+    <script type="text/babel" src="components/AddExpenseForm.js"></script> <!-- এটি খালি থাকলেও লোড হতে হবে -->
+
+    <!-- ৪. সব কম্পোনেন্ট লোড হওয়ার পর মেইন অ্যাপ ফাইল লোড হবে -->
+    <script type="text/babel" src="index.js"></script>
+</body>
+</html>
