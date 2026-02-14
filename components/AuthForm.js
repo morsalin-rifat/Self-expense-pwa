@@ -1,5 +1,8 @@
 // components/AuthForm.js
 
+// Language translations are now accessed globally
+// window.translations object is loaded from scripts/translations.js
+
 function AuthForm() {
   const [lang, setLang] = React.useState("bn"); // Default language
   const [isLogin, setIsLogin] = React.useState(true);
@@ -11,11 +14,14 @@ function AuthForm() {
   const [loading, setLoading] = React.useState(false);
   
   // Access translations
-  const t = window.translations[lang];
+  const t = window.translations ? window.translations[lang] : {};
   
   // Language Toggle
   const toggleLang = () => {
-    setLang(lang === "bn" ? "en" : "bn");
+    const newLang = lang === "bn" ? "en" : "bn";
+    setLang(newLang);
+    // Optionally save to localStorage or Firestore if user is logged in (later)
+    localStorage.setItem('appLang', newLang);
   };
   
   const handleSubmit = async (e) => {
@@ -131,3 +137,6 @@ function AuthForm() {
     </div>
   );
 }
+
+// Make AuthForm globally accessible
+window.AuthForm = AuthForm;

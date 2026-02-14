@@ -2,7 +2,6 @@
 
 // Chart.js লোড করার জন্য এটি index.html এ যোগ করা হয়েছে।
 // এখানে আমরা একটি ডামি চার্ট ব্যবহার করব।
-// বাস্তব চার্টের জন্য Canvas element এবং Chart.js API লাগবে।
 function DummyChart({ title, currentLang }) {
   const t = window.translations[currentLang];
   return (
@@ -47,10 +46,11 @@ function Dashboard({ onAddExpenseClick, currentLang, onToggleLang, onOpenSidebar
     remainingBudget: 15000,
   };
   
+  // Ensure these exist in translations.js
   const dummyTransactions = [
     { id: 't1', icon: '🍔', category: t.food || 'খাবার', date: '2024-02-13', amount: 350, isIncome: false },
     { id: 't2', icon: '🚌', category: t.transport || 'যাতায়াত', date: '2024-02-12', amount: 120, isIncome: false },
-    { id: 't3', icon: 'Salary', category: t.salary || 'বেতন', date: '2024-02-10', amount: 20000, isIncome: true },
+    { id: 't3', icon: '💰', category: t.salary || 'বেতন', date: '2024-02-10', amount: 20000, isIncome: true },
     { id: 't4', icon: '💡', category: t.bills || 'বিল', date: '2024-02-10', amount: 800, isIncome: false },
     { id: 't5', icon: '🛒', category: t.groceries || 'বাজার', date: '2024-02-09', amount: 1500, isIncome: false },
   ];
@@ -117,3 +117,6 @@ function Dashboard({ onAddExpenseClick, currentLang, onToggleLang, onOpenSidebar
     </div>
   );
 }
+
+// Make Dashboard globally accessible
+window.Dashboard = Dashboard;

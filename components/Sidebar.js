@@ -3,13 +3,11 @@
 function Sidebar({ isOpen, onClose, onLogout, currentLang, onToggleLang, onNavigate }) {
   const t = window.translations[currentLang];
   
-  // Dummy navigation items (we'll implement real navigation later)
   const navItems = [
-    { id: 'dashboard', name: t.dashboard, icon: '🏠' }, // Using emojis for icons for simplicity in Spck
+    { id: 'dashboard', name: t.dashboard, icon: '🏠' },
     { id: 'transactions', name: t.transactions, icon: '💸' },
     { id: 'reports', name: t.reports, icon: '📈' },
     { id: 'categories', name: t.categories, icon: '🏷️' },
-    // { id: 'settings', name: t.settings, icon: '⚙️' }, // Language toggle inside sidebar
   ];
   
   return (
@@ -45,3 +43,6 @@ function Sidebar({ isOpen, onClose, onLogout, currentLang, onToggleLang, onNavig
     </>
   );
 }
+
+// Make Sidebar globally accessible
+window.Sidebar = Sidebar;

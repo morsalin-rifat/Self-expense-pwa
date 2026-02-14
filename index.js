@@ -78,7 +78,8 @@ function App() {
   
   // 1. No user -> Show AuthForm
   if (!user) {
-    return <AuthForm />;
+    // Access AuthForm from global scope
+    return React.createElement(window.AuthForm, null);
   }
   
   // 2. User exists but email not verified -> Show verification message
@@ -117,23 +118,25 @@ function App() {
   // 3. User is verified -> Show Main App Layout (Dashboard + Sidebar)
   return (
     <div className="app-container"> {/* This div needs to manage layout if sidebar pushes content */}
-      <Sidebar 
-        isOpen={isSidebarOpen} 
-        onClose={() => setIsSidebarOpen(false)} 
-        onLogout={() => window.auth.signOut()} 
-        currentLang={lang} 
-        onToggleLang={handleToggleLang} 
-        onNavigate={handleNavigate}
-      />
+      {/* Access Sidebar from global scope */}
+      {React.createElement(window.Sidebar, {
+        isOpen: isSidebarOpen,
+        onClose: () => setIsSidebarOpen(false),
+        onLogout: () => window.auth.signOut(),
+        currentLang: lang,
+        onToggleLang: handleToggleLang,
+        onNavigate: handleNavigate
+      })}
       
       {/* Conditionally render pages based on currentPage state */}
       {currentPage === 'dashboard' && (
-        <Dashboard 
-          onAddExpenseClick={() => console.log("Open Add Expense Form")} // Will implement later
-          currentLang={lang} 
-          onToggleLang={handleToggleLang} 
-          onOpenSidebar={() => setIsSidebarOpen(true)}
-        />
+        // Access Dashboard from global scope
+        React.createElement(window.Dashboard, {
+          onAddExpenseClick: () => console.log("Open Add Expense Form"), // Will implement later
+          currentLang: lang,
+          onToggleLang: handleToggleLang,
+          onOpenSidebar: () => setIsSidebarOpen(true)
+        })
       )}
       {/* Other pages like Transactions, Reports will be rendered here */}
       {currentPage === 'settings' && (
@@ -156,9 +159,9 @@ function App() {
       )}
 
       {/* Add Expense Form (will be a modal/bottom sheet, not a full page) */}
-      {/* <AddExpenseForm /> */}
+      {/* React.createElement(window.AddExpenseForm, null) */}
     </div>
   );
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.render(React.createElement(App, null), document.getElementById('root'));
